@@ -4,6 +4,9 @@ import Hero from "../components/portfolio/Hero";
 import Hero2 from "../components/portfolio/Hero2";
 import Hero3 from "../components/portfolio/Hero3";
 import Hero4 from "../components/portfolio/Hero4";
+import Hero5 from "../components/portfolio/Hero5";
+import Hero6 from "../components/portfolio/Hero6";
+import Hero7 from "../components/portfolio/Hero7";
 import TechMarquee from "../components/portfolio/TechMarquee";
 import Skills from "../components/portfolio/Skills";
 import Experience from "../components/portfolio/Experience";
@@ -53,6 +56,18 @@ const PortfolioPage = () => {
         {/* ── OPTION 4 ── */}
         <OptionLabel number="4" desc="Bento grid — Name + stats grid top, bio + tech stack + savings card bottom" />
         <Hero4 />
+
+        {/* ── OPTION 5 ── */}
+        <OptionLabel number="5" desc="Ghost Typography — Giant outline name fills viewport, minimal content floats over it" />
+        <Hero5 />
+
+        {/* ── OPTION 6 ── */}
+        <OptionLabel number="6" desc="Brutalist Grid — Hard black & yellow geometric, construction-site boldness" />
+        <Hero6 />
+
+        {/* ── OPTION 7 ── */}
+        <OptionLabel number="7" desc="Cinematic Orbit — Spotlight stage, tech logos orbit center card, mouse parallax" />
+        <Hero7 />
 
         {/* ── REST OF PORTFOLIO ── */}
         <TechMarquee />
