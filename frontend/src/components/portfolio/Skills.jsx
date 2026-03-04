@@ -1,107 +1,97 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Monitor, Server, Database, Cloud, TestTube2 } from "lucide-react";
-import { skills } from "../../data/mock";
+import React, { useState } from "react";
+import { skillCategories } from "../../data/mock";
 
-const iconMap = {
-  Monitor,
-  Server,
-  Database,
-  Cloud,
-  TestTube2,
-};
-
-const SkillBar = ({ name, level, color, animate }) => (
-  <div className="skill-bar-wrap">
-    <div className="skill-bar-header">
-      <span className="skill-bar-name">{name}</span>
-      <span className="skill-bar-pct" style={{ color }}>{level}%</span>
-    </div>
-    <div className="skill-bar-track">
-      <div
-        className="skill-bar-fill"
-        style={{
-          width: animate ? `${level}%` : "0%",
-          background: `linear-gradient(90deg, ${color}99, ${color})`,
-          transition: "width 1.1s cubic-bezier(0.4,0,0.2,1)",
-        }}
-      />
-    </div>
+const InitialsBadge = ({ initials, color }) => (
+  <div
+    className="skill-logo-initials"
+    style={{ color, border: `1.5px solid ${color}40`, background: `${color}12` }}
+  >
+    {initials}
   </div>
 );
 
-const SkillCategory = ({ category, icon, color, items }) => {
-  const ref = useRef(null);
-  const [animate, setAnimate] = useState(false);
-  const Icon = iconMap[icon] || Monitor;
+const SkillLogo = ({ name, icon, color, initials }) => {
+  const [imgError, setImgError] = useState(false);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => setAnimate(true), 200);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  if (!icon || imgError) {
+    return <InitialsBadge initials={initials || name.slice(0, 2).toUpperCase()} color={color} />;
+  }
 
   return (
-    <div ref={ref} className="skill-card reveal">
-      <div className="skill-card-header">
-        <div className="skill-card-icon" style={{ color, background: `${color}18` }}>
-          <Icon size={22} />
-        </div>
-        <h3 className="skill-card-title">{category}</h3>
-      </div>
-      <div className="skill-bars">
-        {items.map((item) => (
-          <SkillBar key={item.name} {...item} color={color} animate={animate} />
-        ))}
-      </div>
-    </div>
+    <img
+      src={icon}
+      alt={name}
+      className="skill-logo-img"
+      style={{ filter: name === "Express.js" || name === "GitHub" ? "brightness(10)" : "none" }}
+      onError={() => setImgError(true)}
+    />
   );
 };
 
-const techBadges = [
-  "React", "TypeScript", "JavaScript", "Node.js", "Express.js",
-  "MongoDB", "Mongoose", "Tailwind CSS", "Redux Toolkit", "REST APIs",
-  "JWT", "RBAC", "AWS EC2", "AWS S3", "AWS Lambda", "CloudWatch",
-  "Route 53", "Amplify", "Cognito", "API Gateway", "Jest", "Vitest",
-  "Postman", "Git", "GitHub", "HTML5", "CSS3",
-];
-
 const Skills = () => {
+  const [activeCategory, setActiveCategory] = useState(null);
+
+  const displayCategories = activeCategory
+    ? skillCategories.filter((c) => c.category === activeCategory)
+    : skillCategories;
+
   return (
     <section id="skills" className="section skills-section">
       <div className="section-container">
+        {/* Header */}
         <div className="section-header reveal">
           <span className="section-tag">Technical Expertise</span>
           <h2 className="section-title">
-            Skills & <span className="text-accent">Technologies</span>
+            Skills &amp; <span className="text-accent">Technologies</span>
           </h2>
           <p className="section-subtitle">
-            Proficient across the full MERN stack with hands-on experience in cloud infrastructure and DevOps.
+            Proficient across the full MERN stack with hands-on AWS cloud and DevOps experience.
           </p>
         </div>
 
-        <div className="skills-grid">
-          {skills.map((cat) => (
-            <SkillCategory key={cat.category} {...cat} />
+        {/* Category filter tabs */}
+        <div className="skills-tabs reveal">
+          <button
+            className={`skills-tab ${activeCategory === null ? "active" : ""}`}
+            onClick={() => setActiveCategory(null)}
+          >
+            All
+          </button>
+          {skillCategories.map((cat) => (
+            <button
+              key={cat.category}
+              className={`skills-tab ${activeCategory === cat.category ? "active" : ""}`}
+              onClick={() => setActiveCategory(cat.category === activeCategory ? null : cat.category)}
+            >
+              {cat.category}
+            </button>
           ))}
         </div>
 
-        {/* Tech Badges */}
-        <div className="tech-badges-section reveal">
-          <h3 className="tech-badges-title">All Technologies</h3>
-          <div className="tech-badges-wrap">
-            {techBadges.map((tech) => (
-              <span key={tech} className="tech-badge">
-                {tech}
-              </span>
-            ))}
-          </div>
+        {/* Skills grid by category */}
+        <div className="skills-categories-wrap">
+          {displayCategories.map((cat) => (
+            <div key={cat.category} className="skills-category-block reveal">
+              <div className="skills-category-label">
+                <span className="skills-cat-name">{cat.category}</span>
+                <span className="skills-cat-count">{cat.items.length} skills</span>
+              </div>
+              <div className="skills-logo-grid">
+                {cat.items.map((skill) => (
+                  <div key={skill.name} className="skill-logo-card" title={skill.name}>
+                    <div className="skill-logo-wrap">
+                      <SkillLogo {...skill} />
+                    </div>
+                    <span className="skill-logo-label">{skill.name}</span>
+                    <div
+                      className="skill-logo-glow"
+                      style={{ background: skill.color }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

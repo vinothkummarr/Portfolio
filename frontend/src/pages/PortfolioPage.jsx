@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import Navbar from "../components/portfolio/Navbar";
 import Hero from "../components/portfolio/Hero";
+import TechMarquee from "../components/portfolio/TechMarquee";
 import Skills from "../components/portfolio/Skills";
 import Experience from "../components/portfolio/Experience";
 import Projects from "../components/portfolio/Projects";
@@ -18,12 +19,10 @@ const PortfolioPage = () => {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.07 }
     );
-
     const elements = document.querySelectorAll(".reveal");
     elements.forEach((el) => observer.observe(el));
-
     return () => observer.disconnect();
   }, []);
 
@@ -32,6 +31,7 @@ const PortfolioPage = () => {
       <Navbar />
       <main>
         <Hero />
+        <TechMarquee />
         <Skills />
         <Experience />
         <Projects />
@@ -58,7 +58,9 @@ const PortfolioPage = () => {
         </div>
         <div className="footer-copy">
           <span>
-            Built with <Heart size={12} className="inline" style={{ color: "#00e5c0", fill: "#00e5c0", verticalAlign: "middle" }} /> by {personalInfo.name} &copy; 2025
+            Built with{" "}
+            <Heart size={12} className="inline" style={{ color: "#f5c518", fill: "#f5c518", verticalAlign: "middle" }} />{" "}
+            by {personalInfo.name} &copy; 2025
           </span>
         </div>
       </footer>

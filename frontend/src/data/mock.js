@@ -16,65 +16,67 @@ export const personalInfo = {
   toolsBuilt: 4,
 };
 
-export const skills = [
+// Each skill: name, brand hex color, devicon slug (for logo), fallback: show initials
+export const skillCategories = [
   {
     category: "Frontend",
-    icon: "Monitor",
-    color: "#00e5c0",
     items: [
-      { name: "React", level: 92 },
-      { name: "TypeScript", level: 85 },
-      { name: "JavaScript", level: 90 },
-      { name: "Tailwind CSS", level: 88 },
-      { name: "Redux Toolkit", level: 80 },
-      { name: "HTML5 / CSS3", level: 95 },
+      { name: "React",        color: "#61DAFB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+      { name: "TypeScript",   color: "#3178C6", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
+      { name: "JavaScript",   color: "#F7DF1E", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+      { name: "HTML5",        color: "#E34F26", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" },
+      { name: "CSS3",         color: "#1572B6", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" },
+      { name: "Tailwind CSS", color: "#06B6D4", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+      { name: "Redux Toolkit",color: "#764ABC", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg" },
     ],
   },
   {
     category: "Backend",
-    icon: "Server",
-    color: "#f4c015",
     items: [
-      { name: "Node.js", level: 88 },
-      { name: "Express.js", level: 85 },
-      { name: "REST APIs", level: 90 },
-      { name: "JWT / RBAC", level: 82 },
-      { name: "Middlewares", level: 80 },
+      { name: "Node.js",     color: "#339933", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+      { name: "Express.js",  color: "#e8e8e8", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" },
+      { name: "Passport.js", color: "#34E27A", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/passport/passport-original.svg" },
+      { name: "REST APIs",   color: "#f5c518", icon: null, initials: "API" },
+      { name: "JWT Auth",    color: "#d63aff", icon: null, initials: "JWT" },
+      { name: "RBAC",        color: "#ff6b35", icon: null, initials: "RBAC" },
     ],
   },
   {
     category: "Database",
-    icon: "Database",
-    color: "#3ecf8e",
     items: [
-      { name: "MongoDB", level: 88 },
-      { name: "Mongoose", level: 85 },
-      { name: "Aggregations", level: 80 },
-      { name: "Query Optimization", level: 78 },
+      { name: "MongoDB",    color: "#47A248", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" },
+      { name: "Mongoose",   color: "#880000", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongoose/mongoose-original.svg" },
     ],
   },
   {
-    category: "Cloud & DevOps",
-    icon: "Cloud",
-    color: "#ff9f43",
+    category: "Cloud & AWS",
     items: [
-      { name: "AWS EC2 / S3", level: 80 },
-      { name: "AWS Lambda", level: 75 },
-      { name: "CloudWatch / Route53", level: 72 },
-      { name: "Amplify / Cognito", level: 70 },
-      { name: "API Gateway", level: 72 },
+      { name: "AWS",          color: "#FF9900", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" },
+      { name: "EC2",          color: "#FF9900", icon: "https://customer-assets.emergentagent.com/job_mern-fullstack-7/artifacts/aws-ec2.svg", initials: "EC2",
+        awsSvg: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><rect width='60' height='60' rx='8' fill='#232F3E'/><text x='30' y='38' text-anchor='middle' font-size='13' font-weight='700' fill='#FF9900' font-family='Arial'>EC2</text></svg>` },
+      { name: "S3",           color: "#FF9900", initials: "S3" },
+      { name: "Lambda",       color: "#FF9900", initials: "λ" },
+      { name: "CloudWatch",   color: "#FF9900", initials: "CW" },
+      { name: "Route 53",     color: "#FF9900", initials: "R53" },
+      { name: "API Gateway",  color: "#FF9900", initials: "GW" },
+      { name: "Amplify",      color: "#FF9900", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amplify/amplify-original.svg" },
+      { name: "Cognito",      color: "#FF9900", initials: "IDP" },
+      { name: "SES",          color: "#FF9900", initials: "SES" },
+      { name: "SNS",          color: "#FF9900", initials: "SNS" },
+      { name: "CodeBuild",    color: "#FF9900", initials: "CB" },
+      { name: "EBS",          color: "#FF9900", initials: "EBS" },
     ],
   },
   {
     category: "Testing & Tools",
-    icon: "TestTube2",
-    color: "#a78bfa",
     items: [
-      { name: "Jest / Vitest", level: 75 },
-      { name: "Testing Library", level: 72 },
-      { name: "Supertest", level: 70 },
-      { name: "Git / GitHub", level: 90 },
-      { name: "Postman", level: 88 },
+      { name: "Jest",             color: "#C21325", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jest/jest-plain.svg" },
+      { name: "Vitest",           color: "#729B1B", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitest/vitest-original.svg" },
+      { name: "Testing Library",  color: "#E33332", icon: null, initials: "TL" },
+      { name: "Supertest",        color: "#888888", icon: null, initials: "ST" },
+      { name: "Git",              color: "#F05032", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
+      { name: "GitHub",           color: "#e8e8e8", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" },
+      { name: "Postman",          color: "#FF6C37", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" },
     ],
   },
 ];
@@ -105,7 +107,7 @@ export const achievements = [
     metric: "46% savings",
     description:
       "Analyzed and optimized AWS infrastructure across multiple accounts, reducing monthly cloud costs from ₹97,000 to ₹52,000",
-    color: "#00e5c0",
+    color: "#f5c518",
     highlight: "₹45,000/mo saved",
   },
   {
@@ -115,7 +117,7 @@ export const achievements = [
     metric: "₹8,500/mo saved",
     description:
       "Built internal task management replacing Jira and integrated directly with Microsoft Teams Planner, eliminating duplicate task updates",
-    color: "#f4c015",
+    color: "#f5c518",
     highlight: "Replaced Jira",
   },
   {
@@ -125,7 +127,7 @@ export const achievements = [
     metric: "₹6,000/mo saved",
     description:
       "Migrated Microsoft Teams presence tracking from Google Cloud to AWS Lambda with cron-based scheduling, making it serverless and cost-free",
-    color: "#ff9f43",
+    color: "#f5c518",
     highlight: "Google Cloud → AWS Lambda",
   },
   {
@@ -135,7 +137,7 @@ export const achievements = [
     metric: "Days → Minutes",
     description:
       "Built automation utilities for work-hour calculation from biometric punch data, reducing manual effort from days to minutes",
-    color: "#a78bfa",
+    color: "#f5c518",
     highlight: "Massive time savings",
   },
 ];
@@ -152,10 +154,9 @@ export const projects = [
       "Multi-module architecture",
       "Role-based access control",
       "Real-time reporting",
-      "Enterprise-scale",
     ],
     status: "Live",
-    color: "#00e5c0",
+    number: "01",
   },
   {
     id: 2,
@@ -168,10 +169,9 @@ export const projects = [
       "Web + Mobile platform",
       "Project tracking",
       "Resource management",
-      "Live in production",
     ],
     status: "Live",
-    color: "#f4c015",
+    number: "02",
   },
   {
     id: 3,
@@ -181,13 +181,57 @@ export const projects = [
       "Comprehensive rental platform with bookings, KM tracking, deposit management, automated invoices, maintenance scheduling, and detailed analytics reports.",
     tech: ["React", "Node.js", "MongoDB", "Express", "TypeScript", "Tailwind"],
     highlights: [
-      "Booking management",
-      "KM tracking",
+      "Booking & KM tracking",
       "Automated invoices",
       "Maintenance scheduling",
     ],
     status: "In Progress",
-    color: "#ff9f43",
+    number: "03",
+  },
+  {
+    id: 4,
+    title: "Internal Task Manager",
+    type: "Internal Tool",
+    description:
+      "Built a custom task management system to replace Jira (saving ₹8,500/month). Integrated directly with Microsoft Teams Planner to eliminate duplicate task updates across platforms.",
+    tech: ["React", "Node.js", "MongoDB", "MS Teams API", "REST API"],
+    highlights: [
+      "Replaced Jira entirely",
+      "MS Teams integration",
+      "₹8,500/mo cost saving",
+    ],
+    status: "Live",
+    number: "04",
+  },
+  {
+    id: 5,
+    title: "Biometric → Excel Converter",
+    type: "Automation Tool",
+    description:
+      "Automation utility to parse biometric punch data and calculate accurate work hours per employee. Exports structured reports directly to Excel, reducing manual HR effort from days to minutes.",
+    tech: ["Node.js", "ExcelJS", "JavaScript", "Biometric API", "CSV Parser"],
+    highlights: [
+      "Auto work-hour calculation",
+      "Excel report export",
+      "Days of work → minutes",
+    ],
+    status: "Live",
+    number: "05",
+  },
+  {
+    id: 6,
+    title: "AWS Bill Analyzer & Exporter",
+    type: "Internal Tool",
+    description:
+      "Internal tool to analyze AWS Cost Explorer data across multiple accounts, identify cost spikes, and export structured billing breakdowns to Excel for finance review and optimization decisions.",
+    tech: ["Node.js", "AWS SDK", "Cost Explorer API", "ExcelJS", "Lambda"],
+    highlights: [
+      "Multi-account AWS analysis",
+      "Cost spike detection",
+      "Excel billing export",
+    ],
+    status: "Live",
+    number: "06",
   },
 ];
 
@@ -197,13 +241,19 @@ export const education = [
     field: "Computer Science & Engineering",
     institution: "SCAD College of Engineering & Technology",
     location: "Cheranmahadevi",
-    icon: "GraduationCap",
   },
 ];
 
 export const stats = [
-  { label: "Years Experience", value: "2+", icon: "Briefcase" },
-  { label: "AWS Cost Saved/mo", value: "₹45K", icon: "TrendingDown" },
-  { label: "Projects Built", value: "10+", icon: "Code2" },
-  { label: "Tools Automated", value: "4", icon: "Zap" },
+  { label: "Years Experience", value: "2+" },
+  { label: "AWS Cost Saved/mo", value: "₹45K" },
+  { label: "Projects Built", value: "10+" },
+  { label: "Tools Automated", value: "4" },
+];
+
+export const marqueeItems = [
+  "React", "Node.js", "MongoDB", "TypeScript", "Express.js",
+  "AWS Lambda", "Redux Toolkit", "Passport.js", "REST APIs",
+  "JWT Auth", "Mongoose", "AWS EC2", "AWS S3", "Tailwind CSS",
+  "Jest", "Vitest", "Git", "Postman", "CloudWatch", "RBAC",
 ];
